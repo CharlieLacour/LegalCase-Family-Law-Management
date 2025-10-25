@@ -1,1 +1,98 @@
-<!DOCTYPE html><html><head><title>Dashboard</title></head><body><h1>Dashboard Ready!</h1></body></html>
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Strategic Dashboard</title>
+  <link rel="stylesheet" href="./src/css/styles.css" />
+</head><body>
+  <header class="app-header">
+    <h1>Strategic Dashboard</h1>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <nav>
+        <a href="#home"     data-nav="home">Home</a>
+        <a href="#cases"    data-nav="cases">Cases</a>
+        <a href="#exhibits" data-nav="exhibits">Exhibits</a>
+        <a href="#docs"     data-nav="docs">Docs</a>
+        <a href="#settings" data-nav="settings">Settings</a>
+      </nav>
+      <div class="sidebar-meta small">Matter: <span id="active-matter">—</span></div>
+    </aside>
+
+    <main id="app">
+      <section id="view-home" class="view active">
+        <h2>Home</h2>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-num" id="kpi-cases">0</div><div class="kpi-label">Open Cases</div></div>
+          <div class="kpi"><div class="kpi-num" id="kpi-exhibits">0</div><div class="kpi-label">Exhibits</div></div>
+          <div class="kpi"><div class="kpi-num" id="kpi-due">0</div><div class="kpi-label">Due This Week</div></div>
+        </div>
+        <div id="recent-activity" class="list"></div>
+      </section>
+
+      <section id="view-cases" class="view">
+        <div class="toolbar">
+          <input id="cases-search" placeholder="Search cases…" />
+          <button id="cases-reset">Reset</button>
+          <button id="case-new">New Case</button>
+        </div>
+        <div id="cases-list" class="grid"></div>
+      </section>
+
+      <section id="view-case" class="view">
+        <div id="case-header"></div>
+        <div class="tabs">
+          <button data-tab="overview">Overview</button>
+          <button data-tab="docs">Docs</button>
+          <button data-tab="exhibits">Exhibits</button>
+          <button data-tab="tasks">Tasks</button>
+          <button data-tab="notes">Notes</button>
+          <button data-tab="deadlines">Deadlines</button>
+          <button data-tab="players">Players</button>
+        </div>
+        <div id="case-tab-content" class="card"></div>
+      </section>
+
+      <section id="view-exhibits" class="view">
+        <div class="toolbar">
+          <input id="exhibits-search" placeholder="Search exhibits…" />
+          <select id="series-filter">
+            <option value="all">All series</option><option value="000">000</option><option value="100">100</option><option value="200">200</option>
+          </select>
+          <button id="exhibits-reset">Reset</button>
+          <button id="import-btn">Import JSON/CSV</button>
+          <input id="import-file" type="file" accept=".json,.csv" style="display:none" />
+        </div>
+        <div id="exhibits-list" class="grid"></div>
+      </section>
+
+      <section id="view-docs" class="view">
+        <div class="toolbar">
+          <input id="docs-search" placeholder="Search docs…" />
+          <button id="docs-reset">Reset</button>
+        </div>
+        <div id="docs-list" class="grid"></div>
+      </section>
+
+      <section id="view-settings" class="view">
+        <h2>Settings</h2>
+        <label>Storage:
+          <select id="storage-mode">
+            <option value="local">localStorage</option>
+            <option value="memory">in-memory (dev)</option>
+          </select>
+        </label>
+        <p class="small">Finite players only—no intake/signatures.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer class="app-footer"><small id="status">Ready</small></footer>
+
+  <script src="./src/js/router.js"></script>
+  <script src="./src/js/storage.js"></script>
+  <script src="./src/js/ui.js"></script>
+  <script src="./src/js/app.js"></script>
+</body></html>
